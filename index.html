@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vàng &amp; Bạc — Bảng Tổng Hợp</title>
+  <meta name="description" content="Dashboard theo dõi và đánh giá giá vàng bạc thế giới &amp; trong nước theo 4 khung giờ GMT+7.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F5F7FA;
+      --surface: #FFFFFF;
+      --surface-2: #F1F4F8;
+      --surface-3: #E9EEF5;
+      --border: #E2E7EF;
+      --border-strong: #CBD4E1;
+      --text: #0F172A;
+      --text-2: #475569;
+      --text-3: #64748B;
+      --gold: #B45309;
+      --gold-bright: #D97706;
+      --gold-line: #C27803;
+      --gold-soft: #FEF3C7;
+      --gold-border: #FDE68A;
+      --silver: #475569;
+      --silver-bright: #64748B;
+      --silver-line: #52637A;
+      --silver-soft: #EEF2F6;
+      --silver-border: #D5DCE6;
+      --up: #047857;
+      --up-bright: #10B981;
+      --up-soft: #ECFDF5;
+      --up-border: #A7F3D0;
+      --down: #BE123C;
+      --down-bright: #F43F5E;
+      --down-soft: #FFF1F2;
+      --down-border: #FECDD3;
+      --neutral: #475569;
+      --neutral-soft: #F1F5F9;
+      --neutral-border: #CBD5E1;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.12);
+      --header-bg: rgba(255, 255, 255, 0.92);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --radius-pill: 999px;
+      --grid-line: #E8EDF4;
+    }
+    [data-theme="dark"] {
+      --bg: #0A0E16;
+      --surface: #121824;
+      --surface-2: #1A2232;
+      --surface-3: #232D41;
+      --border: #243044;
+      --border-strong: #35445E;
+      --text: #F8FAFC;
+      --text-2: #CBD5E1;
+      --text-3: #94A3B8;
+      --gold: #F59E0B;
+      --gold-bright: #FBBF24;
+      --gold-line: #F59E0B;
+      --gold-soft: rgba(245, 158, 11, 0.14);
+      --gold-border: rgba(245, 158, 11, 0.32);
+      --silver: #CBD5E1;
+      --silver-bright: #94A3B8;
+      --silver-line: #94A3B8;
+      --silver-soft: rgba(148, 163, 184, 0.14);
+      --silver-border: rgba(148, 163, 184, 0.28);
+      --up: #34D399;
+      --up-bright: #10B981;
+      --up-soft: rgba(16, 185, 129, 0.14);
+      --up-border: rgba(16, 185, 129, 0.32);
+      --down: #FB7185;
+      --down-bright: #F43F5E;
+      --down-soft: rgba(244, 63, 94, 0.14);
+      --down-border: rgba(244, 63, 94, 0.32);
+      --neutral: #CBD5E1;
+      --neutral-soft: rgba(148, 163, 184, 0.14);
+      --neutral-border: rgba(148, 163, 184, 0.28);
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
+      --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.52);
+      --header-bg: rgba(18, 24, 36, 0.9);
+      --grid-line: #1F2A3C;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    button, input { font-family: inherit; }
+    .tabular { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+    /* Figma Frame: HeaderBar */
+    .header-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 12px;
+      padding-bottom: 12px;
+    }
+    .header-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 34px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #F59E0B 0%, #B45309 55%, #64748B 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), var(--shadow-xs);
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--text);
+    }
+    .utility-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      box-shadow: var(--shadow-xs);
+    }
+    .icon-btn:hover { border-color: var(--border-strong); color: var(--text); background: var(--surface-2); }
+    .icon-btn:active { transform: scale(0.96); }
+    .icon-btn.spinning svg { animation: spin 0.65s linear; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .session-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .update-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-2);
+      line-height: 1.3;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--up-bright);
+      box-shadow: 0 0 0 3px var(--up-soft);
+      flex-shrink: 0;
+    }
+    .session-selector {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 3px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      height: 34px;
+    }
+    .session-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-2);
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 0 4px;
+    }
+    .session-btn:hover { color: var(--text); }
+    .session-btn.active {
+      background: var(--surface);
+      color: var(--gold);
+      box-shadow: var(--shadow-xs);
+    }
+    /* Figma Frame: DashboardBody */
+    .dashboard-body {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-top: 16px;
+      padding-bottom: 28px;
+    }
+    /* MarketOverview */
+    .market-overview {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .page-title-group { display: flex; flex-direction: column; gap: 4px; }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .page-heading {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .page-sub {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-2);
+      line-height: 1.45;
+    }
+    .sample-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    /* KpiSummaryGrid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 147px;
+      box-shadow: var(--shadow-xs);
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+    .kpi-card:hover { border-color: var(--border-strong); }
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+    }
+    .kpi-card.is-gold::before { background: linear-gradient(90deg, #D97706, #F59E0B); }
+    .kpi-card.is-silver::before { background: linear-gradient(90deg, #475569, #94A3B8); }
+    .kpi-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-2);
+      line-height: 1.25;
+    }
+    .kpi-code {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--text-3);
+      margin-top: 1px;
+    }
+    .kpi-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 6px;
+      border-radius: var(--radius-pill);
+      font-size: 10px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tag-gold { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold-border); }
+    .tag-silver { background: var(--silver-soft); color: var(--silver); border: 1px solid var(--silver-border); }
+    .kpi-main { display: flex; flex-direction: column; gap: 2px; }
+    .kpi-value {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--text);
+    }
+    .kpi-value .unit { font-size: 11px; font-weight: 500; color: var(--text-3); margin-left: 2px; }
+    .kpi-dual {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--text-3);
+    }
+    .kpi-dual strong { color: var(--text); font-weight: 700; font-size: 12.5px; }
+    .kpi-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border);
+    }
+    .delta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+    .delta-up { color: var(--up); background: var(--up-soft); }
+    .delta-down { color: var(--down); background: var(--down-soft); }
+    .delta-flat { color: var(--neutral); background: var(--neutral-soft); }
+    .kpi-meta {
+      font-size: 10.5px;
+      color: var(--text-3);
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sparkline-svg { width: 58px; height: 22px; flex-shrink: 0; overflow: visible; }
+    /* MarketDetail */ {
+      }
+    .market-detail {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .market-data-column, .evaluation-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-xs);
+    }
+    .card-header {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-subtitle {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--text-3);
+    }
+    /* Chart controls */
+    .chart-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .segmented {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-2);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+    .seg-btn:hover { color: var(--text); }
+    .seg-btn.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow-xs); }
+    .seg-btn.active[data-metal="gold"] { color: var(--gold); }
+    .seg-btn.active[data-metal="silver"] { color: var(--silver); }
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-2);
+      margin-bottom: 8px;
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-dot { width: 9px; height: 9px; border-radius: 50%; }
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      height: 230px;
+      user-select: none;
+      touch-action: pan-y;
+    }
+    .chart-svg { width: 100%; height: 100%; display: block; overflow: visible; }
+    .chart-tooltip {
+      position: absolute;
+      top: 8px;
+      left: 0;
+      pointer-events: none;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 8px 10px;
+      box-shadow: var(--shadow-md);
+      font-size: 11.5px;
+      min-width: 148px;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+      z-index: 15;
+    }
+    .chart-tooltip.visible { opacity: 1; transform: translateY(0); }
+    .tt-date { font-weight: 700; color: var(--text); margin-bottom: 4px; font-size: 11px; }
+    .tt-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 2px; }
+    .tt-name { display: inline-flex; align-items: center; gap: 5px; color: var(--text-2); }
+    .tt-val { font-weight: 700; color: var(--text); }
+    .chart-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .stat-box {
+      background: var(--surface-2);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+    }
+    .stat-label { font-size: 10.5px; color: var(--text-3); font-weight: 500; }
+    .stat-val { font-size: 13px; font-weight: 700; color: var(--text); margin-top: 2px; }
+    /* Domestic price table */
+    .table-tools {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1;
+    }
+    .search-wrap svg {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-3);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      height: 36px;
+      padding: 0 32px 0 34px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12.5px;
+      outline: none;
+      transition: all 0.14s ease;
+    }
+    .search-input:focus { border-color: var(--gold-bright); background: var(--surface); box-shadow: 0 0 0 3px var(--gold-soft); }
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border: 0;
+      background: transparent;
+      color: var(--text-3);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+    .search-clear.visible { display: flex; }
+    .filter-chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .chip-btn:hover { border-color: var(--border-strong); color: var(--text); }
+    .chip-btn.active { background: var(--text); color: var(--surface); border-color: var(--text); }
+    .table-scroll {
+      overflow-x: auto;
+      margin: 0 -14px;
+      padding: 0 14px;
+      -webkit-overflow-scrolling: touch;
+    }
+    table.price-table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    .price-table th {
+      text-align: right;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-3);
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+    }
+    .price-table th:first-child { text-align: left; padding-left: 4px; position: sticky; left: 0; background: var(--surface); z-index: 2; }
+    .price-table th:hover { color: var(--text); }
+    .sort-ind { display: inline-block; margin-left: 3px; font-size: 9px; opacity: 0.45; }
+    .price-table th.sorted .sort-ind { opacity: 1; color: var(--gold); }
+    .price-table td {
+      padding: 11px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    .price-table tbody tr:last-child td { border-bottom: 0; }
+    .price-table tbody tr:hover td { background: var(--surface-2); }
+    .price-table td:first-child {
+      text-align: left;
+      padding-left: 4px;
+      position: sticky;
+      left: 0;
+      background: var(--surface);
+      z-index: 1;
+    }
+    .price-table tbody tr:hover td:first-child { background: var(--surface-2); }
+    .brand-cell { display: flex; align-items: center; gap: 8px; }
+    .metal-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .metal-au { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold-border); }
+    .metal-ag { background: var(--silver-soft); color: var(--silver); border: 1px solid var(--silver-border); }
+    .row-name { font-weight: 700; color: var(--text); font-size: 12.5px; }
+    .row-sub { display: block; font-size: 10.5px; color: var(--text-3); font-weight: 400; }
+    .price-num { font-weight: 600; color: var(--text); }
+    .price-unit { display: block; font-size: 10px; color: var(--text-3); font-weight: 400; }
+    .empty-row td { text-align: center !important; color: var(--text-3); padding: 24px 8px; }
+    /* EvaluationPanel */
+    .section-block { display: flex; flex-direction: column; gap: 10px; }
+    .summary-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .summary-item {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text-2);
+      padding: 9px 10px;
+      background: var(--surface-2);
+      border-radius: var(--radius-sm);
+    }
+    .summary-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .outlook-grid { display: flex; flex-direction: column; gap: 10px; }
+    .outlook-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      background: var(--surface-2);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .outlook-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .outlook-title { font-size: 13px; font-weight: 700; color: var(--text); }
+    .outlook-horizon { font-size: 11px; color: var(--text-3); font-weight: 500; }
+    .signal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .sig-bull { background: var(--up-soft); color: var(--up); border: 1px solid var(--up-border); }
+    .sig-neutral { background: var(--neutral-soft); color: var(--neutral); border: 1px solid var(--neutral-border); }
+    .sig-bear { background: var(--down-soft); color: var(--down); border: 1px solid var(--down-border); }
+    .outlook-desc { margin: 0; font-size: 12px; color: var(--text-2); line-height: 1.48; }
+    .level-bar-wrap { display: flex; flex-direction: column; gap: 4px; }
+    .level-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+    .lvl-sup { color: var(--up); }
+    .lvl-cur { color: var(--text-3); font-weight: 500; }
+    .lvl-res { color: var(--down); }
+    .level-track {
+      position: relative;
+      height: 6px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--up-soft) 0%, var(--surface-3) 50%, var(--down-soft) 100%);
+      border: 1px solid var(--border);
+    }
+    .level-marker {
+      position: absolute;
+      top: 50%;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      border: 2px solid var(--surface);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.28);
+      transform: translate(-50%, -50%);
+    }
+    .level-extra {
+      font-size: 10.5px;
+      color: var(--text-3);
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    /* Factor cards */
+    .factor-list { display: flex; flex-direction: column; gap: 10px; }
+    .factor-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .factor-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .factor-title-wrap { display: flex; align-items: center; gap: 8px; }
+    .factor-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .factor-title { font-size: 12.5px; font-weight: 700; color: var(--text); }
+    .factor-impact { font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: var(--radius-pill); white-space: nowrap; }
+    .factor-desc { margin: 0; font-size: 12px; color: var(--text-2); line-height: 1.48; }
+    .source-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .source-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      font-size: 10.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.14s ease;
+    }
+    .source-chip:hover { border-color: var(--gold-bright); color: var(--gold); background: var(--gold-soft); }
+    /* DataDisclaimer */
+    .data-disclaimer { margin-top: 6px; }
+    .divider { height: 1px; background: var(--border); margin-bottom: 12px; }
+    .footer-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--text-3);
+      line-height: 1.45;
+    }
+    .footer-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .link-btn {
+      border: 0;
+      background: transparent;
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 0;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    /* Toast & Modal */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translate(-50%, 16px);
+      background: var(--text);
+      color: var(--surface);
+      padding: 9px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 60;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 70;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 680px;
+      max-height: 82vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-title { margin: 0; font-size: 14.5px; font-weight: 700; }
+    .modal-body {
+      padding: 14px 16px;
+      overflow: auto;
+      background: var(--surface-2);
+    }
+    .json-pre {
+      margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .modal-foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+    }
+    .btn-primary {
+      border: 0;
+      background: var(--gold);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+    /* Tablet & Desktop breakpoints */
+    @media (min-width: 640px) {
+      .container { padding-left: 24px; padding-right: 24px; }
+      .brand-title { font-size: 16px; }
+      .session-controls { flex-direction: row; align-items: center; justify-content: space-between; }
+      .session-selector { width: 320px; }
+      .market-overview { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+      .page-heading { font-size: 24px; }
+      .card { padding: 18px; }
+      .table-scroll { margin: 0 -18px; padding: 0 18px; }
+      .chart-wrap { height: 270px; }
+      .chart-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .table-tools { flex-direction: row; align-items: center; justify-content: space-between; }
+      .search-wrap { max-width: 280px; }
+      .footer-meta { flex-direction: row; align-items: center; justify-content: space-between; }
+      .kpi-value { font-size: 22px; }
+    }
+    @media (min-width: 1024px) {
+      .header-inner { flex-direction: row; align-items: center; justify-content: space-between; padding-top: 10px; padding-bottom: 10px; gap: 16px; }
+      .header-controls { order: 1; gap: 14px; }
+      .utility-actions { display: none; }
+      .session-controls { order: 2; gap: 14px; }
+      .desktop-utils { display: flex !important; align-items: center; gap: 6px; }
+      .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+      .kpi-card { padding: 15px 16px; min-height: 152px; }
+      .market-detail { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(340px, 1fr); align-items: start; gap: 18px; }
+      .dashboard-body { gap: 20px; padding-top: 20px; }
+      .chart-wrap { height: 290px; }
+      .card-header { flex-direction: row; align-items: center; justify-content: space-between; }
+      .card-header.stack-desktop { flex-direction: column; align-items: stretch; }
+    }
+    .desktop-utils { display: none; }
+  </style>
+</head>
+<body>
+  <header class="header-bar" id="HeaderBar">
+    <div class="container header-inner">
+      <div class="header-controls" id="HeaderControls">
+        <div class="brand" id="Brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19h12l-2-5H8l-2 5z"/><path d="M9 14l1.5-5h3L15 14"/><path d="M12 5V3"/><path d="M5.5 7.5L4 6"/><path d="M18.5 7.5L20 6"/></svg>
+          </div>
+          <h1 class="brand-title">Vàng &amp; Bạc — Bảng Tổng Hợp</h1>
+        </div>
+        <div class="utility-actions" id="UtilityActions">
+          <button type="button" class="icon-btn" data-action="refresh" title="Làm mới dữ liệu" aria-label="Làm mới dữ liệu">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+          </button>
+          <button type="button" class="icon-btn" data-action="theme" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <svg class="icon-sun" style="display:none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="session-controls" id="SessionControls">
+        <div class="update-status" id="UpdateStatus">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="statusText" class="tabular">Đang tải phiên...</span>
+        </div>
+        <div class="session-selector" id="SessionSelector" role="tablist" aria-label="Khung giờ cập nhật GMT+7">
+          <button type="button" class="session-btn tabular" role="tab" data-session="08:00">08:00</button>
+          <button type="button" class="session-btn tabular active" role="tab" data-session="12:00">12:00</button>
+          <button type="button" class="session-btn tabular" role="tab" data-session="16:00">16:00</button>
+          <button type="button" class="session-btn tabular" role="tab" data-session="20:00">20:00</button>
+        </div>
+        <div class="desktop-utils">
+          <button type="button" class="icon-btn" data-action="refresh" title="Làm mới dữ liệu" aria-label="Làm mới dữ liệu">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+          </button>
+          <button type="button" class="icon-btn" data-action="theme" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <svg class="icon-sun" style="display:none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container dashboard-body" id="DashboardBody">
+    <section class="market-overview" id="MarketOverview">
+      <div class="page-title-group" id="PageTitleGroup">
+        <span class="eyebrow">Thị trường kim loại quý · GMT+7</span>
+        <h2 class="page-heading">Toàn cảnh giá Vàng &amp; Bạc hôm nay</h2>
+        <p class="page-sub" id="overviewSub">Theo dõi nhanh XAU/USD, XAG/USD, tỷ lệ Vàng/Bạc và niêm yết 5 thương hiệu trong nước.</p>
+      </div>
+      <span class="sample-pill" id="SampleDataPill" title="Số liệu minh họa gom trong DASHBOARD_DATA ở đầu script">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        Dữ liệu mẫu
+      </span>
+    </section>
+
+    <section class="kpi-grid" id="KpiSummaryGrid" aria-label="Chỉ số tổng quan">
+      <article class="kpi-card is-gold" id="kpiXau"></article>
+      <article class="kpi-card is-silver" id="kpiXag"></article>
+      <article class="kpi-card is-gold" id="kpiSjc"></article>
+      <article class="kpi-card is-gold" id="kpiRing"></article>
+    </section>
+
+    <section class="market-detail" id="MarketDetail">
+      <div class="market-data-column" id="MarketDataColumn">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Biểu đồ xu hướng giá thế giới</h3>
+              <p class="card-subtitle" id="chartSubtitle">Diễn biến XAU/USD theo khung thời gian lựa chọn</p>
+            </div>
+            <div class="chart-controls">
+              <div class="segmented" role="tablist" aria-label="Chọn kim loại">
+                <button type="button" class="seg-btn active" data-metal="gold">Vàng</button>
+                <button type="button" class="seg-btn" data-metal="silver">Bạc</button>
+                <button type="button" class="seg-btn" data-metal="compare">So sánh</button>
+              </div>
+              <div class="segmented" role="tablist" aria-label="Chọn khung thời gian">
+                <button type="button" class="seg-btn active" data-range="day">Ngày</button>
+                <button type="button" class="seg-btn" data-range="week">Tuần</button>
+                <button type="button" class="seg-btn" data-range="month">Tháng</button>
+              </div>
+            </div>
+          </div>
+          <div class="chart-legend" id="chartLegend"></div>
+          <div class="chart-wrap" id="chartWrap">
+            <svg class="chart-svg" id="trendSvg" aria-label="Biểu đồ xu hướng vàng và bạc"></svg>
+            <div class="chart-tooltip tabular" id="chartTooltip" role="status" aria-live="polite"></div>
+          </div>
+          <div class="chart-stats" id="chartStats"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-header stack-desktop">
+            <div class="card-title-row">
+              <div>
+                <h3 class="card-title">Bảng giá trong nước</h3>
+                <p class="card-subtitle">Vàng tính theo triệu đ/lượng · Bạc tính theo đ/lượng (999)</p>
+              </div>
+              <span class="kpi-tag tag-silver tabular" id="rowCountBadge">5/5 dòng</span>
+            </div>
+            <div class="table-tools">
+              <div class="search-wrap">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="text" id="tableSearch" class="search-input" placeholder="Lọc nhanh thương hiệu hoặc loại..." aria-label="Lọc nhanh bảng giá">
+                <button type="button" id="searchClear" class="search-clear" aria-label="Xóa bộ lọc">×</button>
+              </div>
+              <div class="filter-chips" role="group" aria-label="Lọc loại kim loại">
+                <button type="button" class="chip-btn active" data-cat="all">Tất cả</button>
+                <button type="button" class="chip-btn" data-cat="gold">Vàng</button>
+                <button type="button" class="chip-btn" data-cat="silver">Bạc</button>
+              </div>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="price-table" aria-label="Bảng giá vàng bạc trong nước">
+              <thead>
+                <tr>
+                  <th data-sort="name">Thương hiệu / Loại <span class="sort-ind">▲▼</span></th>
+                  <th data-sort="buy">Mua vào <span class="sort-ind">▲▼</span></th>
+                  <th data-sort="sell">Bán ra <span class="sort-ind">▲▼</span></th>
+                  <th data-sort="spread">Chênh lệch <span class="sort-ind">▲▼</span></th>
+                  <th data-sort="changePct">Biến động 24h <span class="sort-ind">▲▼</span></th>
+                </tr>
+              </thead>
+              <tbody id="domesticTbody"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+
+      <aside class="evaluation-panel" id="EvaluationPanel">
+        <article class="card section-block">
+          <div>
+            <h3 class="card-title">Đánh giá &amp; Phân tích nhanh</h3>
+            <p class="card-subtitle" id="evalSessionNote">Nhận định tổng hợp theo khung 12:00 GMT+7</p>
+          </div>
+          <ul class="summary-list" id="summaryList"></ul>
+        </article>
+
+        <article class="card section-block">
+          <div>
+            <h3 class="card-title">Xu hướng &amp; Mốc kỹ thuật</h3>
+            <p class="card-subtitle">Tín hiệu XAU/USD kèm vùng hỗ trợ / kháng cự tham khảo</p>
+          </div>
+          <div class="outlook-grid" id="outlookGrid"></div>
+        </article>
+
+        <article class="card section-block">
+          <div>
+            <h3 class="card-title">Yếu tố tác động chính</h3>
+            <p class="card-subtitle">Nhấn chip nguồn để mở tài liệu tham khảo</p>
+          </div>
+          <div class="factor-list" id="factorList"></div>
+        </article>
+      </aside>
+    </section>
+
+    <footer class="data-disclaimer" id="DataDisclaimer">
+      <div class="divider"></div>
+      <div class="footer-meta">
+        <span id="disclaimerText">Số liệu minh họa phục vụ theo dõi mẫu — không phải khuyến nghị đầu tư. Bố cục bám sát Figma node 2:75 (qBeLjMCNHLvJ9suWH6mPLu).</span>
+        <div class="footer-actions">
+          <span class="tabular" id="fxMeta">USD/VND: 25.350</span>
+          <button type="button" class="link-btn" id="openJsonBtn">Xem cấu trúc JSON</button>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal-backdrop" id="jsonModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="jsonModalTitle">
+      <div class="modal-head">
+        <h3 class="modal-title" id="jsonModalTitle">Cấu trúc DASHBOARD_DATA (JSON mẫu)</h3>
+        <button type="button" class="icon-btn" id="closeJsonBtn" aria-label="Đóng">×</button>
+      </div>
+      <div class="modal-body">
+        <pre class="json-pre" id="jsonPreview"></pre>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn-secondary" id="closeJsonBtn2">Đóng</button>
+        <button type="button" class="btn-primary" id="copyJsonBtn">Sao chép JSON</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* Dữ liệu mẫu tập trung — có thể thay thế bằng dữ liệu từ REST API thực tế */
+    const DASHBOARD_DATA = {
+      meta: {
+        date: "15/05/2025",
+        timezone: "GMT+7",
+        usdVnd: 25350,
+        isSample: true,
+        note: "Dữ liệu minh họa nhất quán theo tỷ giá 25.350 đ/USD, 1 lượng = 37,5g (1,20565 troy oz)."
+      },
+      defaultSession: "12:00",
+      history: {
+        day: {
+          labels: ["00:00", "02:00", "04:00", "06:00", "08:00", "10:00", "12:00", "14:00", "16:00", "18:00", "20:00", "22:00"],
+          gold: [2728.2, 2729.6, 2731.4, 2733.0, 2736.4, 2742.8, 2748.5, 2745.3, 2742.1, 2749.2, 2756.8, 2754.6],
+          silver: [32.24, 32.28, 32.33, 32.36, 32.42, 32.64, 32.84, 32.77, 32.68, 32.91, 33.12, 33.05]
+        },
+        week: {
+          labels: ["09/05", "10/05", "11/05", "12/05", "13/05", "14/05", "15/05"],
+          gold: [2689.5, 2701.2, 2705.0, 2714.8, 2722.4, 2728.2, 2748.5],
+          silver: [31.38, 31.65, 31.72, 31.95, 32.08, 32.24, 32.84]
+        },
+        month: {
+          labels: ["17/04", "19/04", "21/04", "23/04", "25/04", "27/04", "29/04", "01/05", "03/05", "05/05", "07/05", "09/05", "11/05", "13/05", "15/05"],
+          gold: [2624.0, 2638.5, 2652.0, 2641.2, 2660.8, 2658.0, 2672.4, 2668.9, 2681.5, 2676.0, 2692.3, 2689.5, 2705.0, 2722.4, 2748.5],
+          silver: [29.85, 30.12, 30.48, 30.25, 30.72, 30.60, 31.05, 30.92, 31.22, 31.10, 31.46, 31.38, 31.72, 32.08, 32.84]
+        }
+      },
+      sessions: {
+        "08:00": {
+          updatedAt: "08:03",
+          sessionName: "Đầu phiên Á",
+          dayIndex: 4,
+          spot: {
+            xau: { price: 2736.40, change: 8.20, changePct: 0.30, low: 2728.10, high: 2740.80 },
+            xag: { price: 32.42, change: 0.18, changePct: 0.56, low: 32.18, high: 32.51 }
+          },
+          domestic: [
+            { id: "sjc", name: "Vàng miếng SJC", category: "gold", purity: "999.9 · Miếng 1L", buy: 86.20, sell: 88.20, unit: "tr.đ/lượng", normFactor: 1000000, changePct: 0.23 },
+            { id: "ring", name: "Vàng nhẫn 9999", category: "gold", purity: "99.99% · Nhẫn trơn", buy: 84.50, sell: 85.90, unit: "tr.đ/lượng", normFactor: 1000000, changePct: 0.35 },
+            { id: "pq-ag", name: "Bạc Phú Quý", category: "silver", purity: "999 · Thanh/Miếng", buy: 1132000, sell: 1167000, unit: "đ/lượng", normFactor: 1, changePct: 0.60 },
+            { id: "anc-ag", name: "Bạc Ancarat", category: "silver", purity: "999 · Bạc tích trữ", buy: 1138000, sell: 1175000, unit: "đ/lượng", normFactor: 1, changePct: 0.51 },
+            { id: "doji-ag", name: "Bạc DOJI", category: "silver", purity: "999 · Mỹ nghệ/Thanh", buy: 1130000, sell: 1168000, unit: "đ/lượng", normFactor: 1, changePct: 0.43 }
+          ],
+          summary: [
+            "Vàng thế giới mở cửa phiên Á nhích nhẹ +0,30% lên 2.736,4 USD/oz khi chỉ số DXY hạ nhiệt quanh mốc 103,8.",
+            "Tỷ lệ Gold/Silver Ratio duy trì ở mức 84,40x; bạc giao ngay phục hồi nhanh hơn vàng nhờ lực mua bù từ phiên Mỹ đêm trước.",
+            "Thị trường nội địa giữ chênh lệch SJC ổn định 2,00 tr.đ/lượng; nhẫn 9999 bám sát giá quy đổi quốc tế hơn miếng SJC."
+          ],
+          outlook: [
+            { horizon: "Ngắn hạn", period: "1–7 ngày", signal: "neutral", signalLabel: "Trung lập", desc: "Giá dao động tích lũy chờ tín hiệu thanh khoản phiên Âu và dữ liệu CPI lõi Mỹ cuối tuần.", support: 2715, resistance: 2755, current: 2736.4, extra: "Bạc: Hỗ trợ $31,80 · Kháng cự $33,10" },
+            { horizon: "Trung hạn", period: "1–3 tháng", signal: "bull", signalLabel: "Tăng", desc: "Xu hướng tăng chủ đạo được giữ vững khi kênh mua ròng của ngân hàng trung ương tiếp tục hỗ trợ vùng đáy.", support: 2645, resistance: 2820, current: 2736.4, extra: "Mục tiêu kế tiếp nếu vượt $2.765" }
+          ],
+          factors: [
+            { key: "macro", title: "Kinh tế vĩ mô", impact: "Hỗ trợ nhẹ", tone: "bull", desc: "Kỳ vọng Fed giảm lãi suất 2 lần trong nửa cuối năm giữ lợi suất thực ở vùng dễ chịu cho vàng không sinh lãi.", sources: [{ label: "FED / FOMC", url: "https://www.federalreserve.gov/monetarypolicy.htm" }, { label: "US Treasury", url: "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics" }] },
+            { key: "geo", title: "Địa chính trị", impact: "Trung tính", tone: "neutral", desc: "Rủi ro tại Đông Âu và Trung Đông duy trì lực cầu trú ẩn nền nhưng chưa xuất hiện cú sốc mới trong sáng nay.", sources: [{ label: "Reuters Markets", url: "https://www.reuters.com/markets/commodities/" }, { label: "World Gold Council", url: "https://www.gold.org/" }] },
+            { key: "industry", title: "Cung cầu công nghiệp", impact: "Tích cực", tone: "bull", desc: "Đơn hàng tấm pin năng lượng mặt trời (PV) tại châu Á giúp giá bạc neo vững trên ngưỡng $32/oz.", sources: [{ label: "Silver Institute", url: "https://www.silverinstitute.org/" }, { label: "COMEX Metals", url: "https://www.cmegroup.com/markets/metals.html" }] }
+          ]
+        },
+        "12:00": {
+          updatedAt: "12:02",
+          sessionName: "Giữa phiên Á",
+          dayIndex: 6,
+          spot: {
+            xau: { price: 2748.50, change: 20.30, changePct: 0.74, low: 2730.20, high: 2752.10 },
+            xag: { price: 32.84, change: 0.60, changePct: 1.86, low: 32.26, high: 32.92 }
+          },
+          domestic: [
+            { id: "sjc", name: "Vàng miếng SJC", category: "gold", purity: "999.9 · Miếng 1L", buy: 86.50, sell: 88.50, unit: "tr.đ/lượng", normFactor: 1000000, changePct: 0.57 },
+            { id: "ring", name: "Vàng nhẫn 9999", category: "gold", purity: "99.99% · Nhẫn trơn", buy: 84.80, sell: 86.20, unit: "tr.đ/lượng", normFactor: 1000000, changePct: 0.70 },
+            { id: "pq-ag", name: "Bạc Phú Quý", category: "silver", purity: "999 · Thanh/Miếng", buy: 1148000, sell: 1183000, unit: "đ/lượng", normFactor: 1, changePct: 1.38 },
+            { id: "anc-ag", name: "Bạc Ancarat", category: "silver", purity: "999 · Bạc tích trữ", buy: 1154000, sell: 1191000, unit: "đ/lượng", normFactor: 1, changePct: 1.45 },
+            { id: "doji-ag", name: "Bạc DOJI", category: "silver", purity: "999 · Mỹ nghệ/Thanh", buy: 1145000, sell: 1184000, unit: "đ/lượng", normFactor: 1, changePct: 1.20 }
+          ],
+          summary: [
+            "Vàng thế giới bứt lên 2.748,5 USD/oz (+0,74%) khi dòng tiền trú ẩn quay lại trước giờ công bố dữ liệu bán lẻ châu Âu.",
+            "Bạc vượt trội với mức tăng +1,86% lên 32,84 USD/oz, kéo Gold/Silver Ratio thu hẹp xuống 83,69x — tín hiệu dòng tiền mạo hiểm hơn trong nhóm kim loại quý.",
+            "Trong nước, SJC tăng 300 nghìn đ/lượng so với đầu sáng lên 88,50 tr.đ; nhẫn 9999 tăng +0,70% với chênh lệch mua–bán hẹp 1,40 tr.đ/lượng."
+          ],
+          outlook: [
+            { horizon: "Ngắn hạn", period: "1–7 ngày", signal: "bull", signalLabel: "Tăng", desc: "Xung lực tăng quay trở lại trên khung H4 khi giá giữ vững trên vùng $2.735; ưu tiên theo dõi phản ứng tại kháng cự $2.765.", support: 2722, resistance: 2765, current: 2748.5, extra: "Bạc: Hỗ trợ $32,10 · Kháng cự $33,40" },
+            { horizon: "Trung hạn", period: "1–3 tháng", signal: "bull", signalLabel: "Tăng", desc: "Chu kỳ nới lỏng tiền tệ và thâm hụt cung bạc vật chất tạo nền hỗ trợ dài hạn cho cả hai kim loại quý.", support: 2650, resistance: 2840, current: 2748.5, extra: "Tỷ lệ XAU/XAG kỳ vọng tiến về vùng 80x" }
+          ],
+          factors: [
+            { key: "macro", title: "Kinh tế vĩ mô", impact: "Tích cực", tone: "bull", desc: "Lợi suất trái phiếu Mỹ kỳ hạn 10 năm giảm 5 điểm cơ bản trong phiên trưa, giúp giảm chi phí cơ hội nắm giữ vàng bạc.", sources: [{ label: "FED / FOMC", url: "https://www.federalreserve.gov/monetarypolicy.htm" }, { label: "US Treasury", url: "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics" }] },
+            { key: "geo", title: "Địa chính trị", impact: "Hỗ trợ giá", tone: "bull", desc: "Căng thẳng thương mại toàn cầu thúc đẩy các quỹ ETF vàng ghi nhận phiên hút ròng thứ ba liên tiếp.", sources: [{ label: "Reuters Markets", url: "https://www.reuters.com/markets/commodities/" }, { label: "World Gold Council", url: "https://www.gold.org/" }] },
+            { key: "industry", title: "Cung cầu công nghiệp", impact: "Tích cực mạnh", tone: "bull", desc: "Nhu cầu bạc cho sản xuất pin mặt trời, xe điện và trung tâm dữ liệu AI duy trì mức thâm hụt năm thứ 4 liên tiếp.", sources: [{ label: "Silver Institute", url: "https://www.silverinstitute.org/" }, { label: "BNEF Energy", url: "https://about.bnef.com/" }] }
+          ]
+        },
+        "16:00": {
+          updatedAt: "16:01",
+          sessionName: "Đầu phiên Âu",
+          dayIndex: 8,
+          spot: {
+            xau: { price: 2742.10, change: 13.90, changePct: 0.51, low: 2730.20, high: 2755.40 },
+            xag: { price: 32.68, change: 0.44, changePct: 1.36, low: 32.26, high: 32.98 }
+          },
+          domestic: [
+            { id: "sjc", name: "Vàng miếng SJC", category: "gold", purity: "999.9 · Miếng 1L", buy: 86.40, sell: 88.40, unit: "tr.đ/lượng", normFactor: 1000000, changePct: 0.45 },
+            { id: "ring", name: "Vàng nhẫn 9999", category: "gold", purity: "99.99% · Nhẫn trơn", buy: 84.70, sell: 86.10, unit: "tr.đ/lượng", normFactor: 1000000, changePct: 0.58 },
+            { id: "pq-ag", name: "Bạc Phú Quý", category: "silver", purity: "999 · Thanh/Miếng", buy: 1142000, sell: 1178000, unit: "đ/lượng", normFactor: 1, changePct: 0.94 },
+            { id: "anc-ag", name: "Bạc Ancarat", category: "silver", purity: "999 · Bạc tích trữ", buy: 1149000, sell: 1186000, unit: "đ/lượng", normFactor: 1, changePct: 1.02 },
+            { id: "doji-ag", name: "Bạc DOJI", category: "silver", purity: "999 · Mỹ nghệ/Thanh", buy: 1140000, sell: 1179000, unit: "đ/lượng", normFactor: 1, changePct: 0.86 }
+          ],
+          summary: [
+            "Xuất hiện nhịp chốt lời kỹ thuật nhẹ đầu phiên Âu khi XAU/USD lùi từ đỉnh ngày 2.755,4 về 2.742,1 USD/oz.",
+            "Bạc hạ nhiệt nhẹ về 32,68 USD/oz (+1,36%); tỷ lệ Gold/Silver nhích lại lên 83,91x nhưng cấu trúc tăng trong ngày chưa bị phá vỡ.",
+            "Giá SJC và nhẫn 9999 điều chỉnh đồng thuận 100 nghìn đ/lượng, thanh khoản bán lẻ ở mức cân bằng."
+          ],
+          outlook: [
+            { horizon: "Ngắn hạn", period: "1–7 ngày", signal: "neutral", signalLabel: "Trung lập", desc: "Áp lực chốt lời quanh $2.755 khiến thị trường tạm đi ngang chờ dòng tiền lớn từ phiên Mỹ lúc 20:00 GMT+7.", support: 2720, resistance: 2760, current: 2742.1, extra: "Bạc: Hỗ trợ $32,05 · Kháng cự $33,20" },
+            { horizon: "Trung hạn", period: "1–3 tháng", signal: "bull", signalLabel: "Tăng", desc: "Nhịp điều chỉnh ngắn được đánh giá lành mạnh nhằm hấp thụ nguồn cung trước khi thử thách đỉnh mới.", support: 2650, resistance: 2835, current: 2742.1, extra: "Giữ quan điểm tích cực trên $2.680" }
+          ],
+          factors: [
+            { key: "macro", title: "Kinh tế vĩ mô", impact: "Giằng co", tone: "neutral", desc: "Đồng EUR suy yếu nhẹ khiến DXY bật tăng cục bộ, tạo lực cản tạm thời cho đà tăng của vàng giao ngay.", sources: [{ label: "ECB Policy", url: "https://www.ecb.europa.eu/" }, { label: "FED / FOMC", url: "https://www.federalreserve.gov/monetarypolicy.htm" }] },
+            { key: "geo", title: "Địa chính trị", impact: "Hỗ trợ giá", tone: "bull", desc: "Chưa có tiến triển mới trong đàm phán địa chính trị nên nhà đầu tư hạn chế bán tháo khi giá lùi sát hỗ trợ.", sources: [{ label: "Reuters Markets", url: "https://www.reuters.com/markets/commodities/" }, { label: "World Gold Council", url: "https://www.gold.org/" }] },
+            { key: "industry", title: "Cung cầu công nghiệp", impact: "Ổn định", tone: "bull", desc: "Tồn kho bạc đăng ký tại COMEX giảm nhẹ trong tuần, củng cố nền giá bạc vật chất trong nước.", sources: [{ label: "COMEX Metals", url: "https://www.cmegroup.com/markets/metals.html" }, { label: "Silver Institute", url: "https://www.silverinstitute.org/" }] }
+          ]
+        },
+        "20:00": {
+          updatedAt: "20:04",
+          sessionName: "Đầu phiên Mỹ",
+          dayIndex: 10,
+          spot: {
+            xau: { price: 2756.80, change: 28.60, changePct: 1.05, low: 2730.20, high: 2761.00 },
+            xag: { price: 33.12, change: 0.88, changePct: 2.73, low: 32.26, high: 33.24 }
+          },
+          domestic: [
+            { id: "sjc", name: "Vàng miếng SJC", category: "gold", purity: "999.9 · Miếng 1L", buy: 86.80, sell: 88.80, unit: "tr.đ/lượng", normFactor: 1000000, changePct: 0.91 },
+            { id: "ring", name: "Vàng nhẫn 9999", category: "gold", purity: "99.99% · Nhẫn trơn", buy: 85.10, sell: 86.50, unit: "tr.đ/lượng", normFactor: 1000000, changePct: 1.05 },
+            { id: "pq-ag", name: "Bạc Phú Quý", category: "silver", purity: "999 · Thanh/Miếng", buy: 1158000, sell: 1194000, unit: "đ/lượng", normFactor: 1, changePct: 2.23 },
+            { id: "anc-ag", name: "Bạc Ancarat", category: "silver", purity: "999 · Bạc tích trữ", buy: 1165000, sell: 1202000, unit: "đ/lượng", normFactor: 1, changePct: 2.30 },
+            { id: "doji-ag", name: "Bạc DOJI", category: "silver", purity: "999 · Mỹ nghệ/Thanh", buy: 1156000, sell: 1195000, unit: "đ/lượng", normFactor: 1, changePct: 2.05 }
+          ],
+          summary: [
+            "Phiên Mỹ bùng nổ lực mua sau báo cáo đơn xin trợ cấp thất nghiệp cao hơn dự báo, đẩy XAU/USD vượt 2.756 USD/oz (+1,05%).",
+            "Bạc chinh phục mốc tâm lý 33,12 USD/oz (+2,73%); Gold/Silver Ratio lùi sâu về 83,24x xác nhận độ rộng tích cực.",
+            "Giá trong nước đồng loạt mở đỉnh ngày: SJC bán ra 88,80 tr.đ/lượng, Bạc Ancarat chạm 1.202.000 đ/lượng."          ],
+          outlook: [
+            { horizon: "Ngắn hạn", period: "1–7 ngày", signal: "bull", signalLabel: "Tăng", desc: "Đóng cửa nến ngày trên $2.750 sẽ mở rộng biên độ tăng hướng về vùng đỉnh $2.780; lưu ý biến động mạnh sau 21:00.", support: 2732, resistance: 2780, current: 2756.8, extra: "Bạc: Hỗ trợ $32,50 · Kháng cự $33,75" },
+            { horizon: "Trung hạn", period: "1–3 tháng", signal: "bull", signalLabel: "Tăng", desc: "Đà tăng đồng pha của cả vàng, bạc và dòng vốn ETF củng cố kịch bản tăng bền vững trong quý tới.", support: 2660, resistance: 2860, current: 2756.8, extra: "Rủi ro chính: dữ liệu lạm phát Mỹ vượt kỳ vọng" }
+          ],
+          factors: [
+            { key: "macro", title: "Kinh tế vĩ mô", impact: "Tích cực mạnh", tone: "bull", desc: "Thị trường lao động Mỹ hạ nhiệt làm tăng xác suất nới lỏng tiền tệ, kéo USD và lợi suất giảm đồng loạt.", sources: [{ label: "US BLS", url: "https://www.bls.gov/" }, { label: "FED / FOMC", url: "https://www.federalreserve.gov/monetarypolicy.htm" }] },
+            { key: "geo", title: "Địa chính trị", impact: "Hỗ trợ giá", tone: "bull", desc: "Lực mua phòng ngừa rủi ro tài khóa toàn cầu duy trì ổn định trong phiên giao dịch Mỹ.", sources: [{ label: "Reuters Markets", url: "https://www.reuters.com/markets/commodities/" }, { label: "World Gold Council", url: "https://www.gold.org/" }] },
+            { key: "industry", title: "Cung cầu công nghiệp", impact: "Tích cực mạnh", tone: "bull", desc: "Giá bạc vượt $33/oz kích hoạt lệnh mua theo xu hướng từ các quỹ hàng hóa CTA và nhà sản xuất công nghiệp.", sources: [{ label: "Silver Institute", url: "https://www.silverinstitute.org/" }, { label: "COMEX Metals", url: "https://www.cmegroup.com/markets/metals.html" }] }
+          ]
+        }
+      }
+    };
+
+    const state = {
+      session: DASHBOARD_DATA.defaultSession,
+      metal: "gold",
+      range: "day",
+      search: "",
+      category: "all",
+      sortKey: null,
+      sortDir: "desc",
+      theme: "light",
+      hoverIdx: null
+    };
+
+    const fmtUSD = (v, d = 2) => new Intl.NumberFormat("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
+    const fmtVN = (v, d = 0) => new Intl.NumberFormat("vi-VN", { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
+    const fmtSignedPct = (v) => (v > 0 ? "+" : "") + fmtVN(v, 2) + "%";
+    const fmtSignedNum = (v, d = 2) => (v > 0 ? "+" : "") + fmtUSD(v, d);
+    const deltaClass = (v) => (v > 0 ? "delta-up" : v < 0 ? "delta-down" : "delta-flat");
+    const arrowChar = (v) => (v > 0 ? "▲" : v < 0 ? "▼" : "•");
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2300);
+    }
+
+    function sparklineSVG(values, color) {
+      const w = 58, h = 22, pad = 2;
+      const min = Math.min(...values);
+      const max = Math.max(...values);
+      const span = max - min || 1;
+      const pts = values.map((v, i) => {
+        const x = pad + (i / Math.max(1, values.length - 1)) * (w - pad * 2);
+        const y = h - pad - ((v - min) / span) * (h - pad * 2);
+        return x.toFixed(1) + "," + y.toFixed(1);
+      }).join(" ");
+      const last = pts.split(" ").pop().split(",");
+      return `<svg class="sparkline-svg" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/><circle cx="${last[0]}" cy="${last[1]}" r="2.2" fill="${color}"/></svg>`;
+    }
+
+    function getSessionData() {
+      return DASHBOARD_DATA.sessions[state.session];
+    }
+
+    function renderHeader(customTime) {
+      const s = getSessionData();
+      document.querySelectorAll(".session-btn").forEach(btn => {
+        const active = btn.dataset.session === state.session;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", String(active));
+      });
+      const timeStr = customTime || s.updatedAt;
+      document.getElementById("statusText").textContent = `${DASHBOARD_DATA.meta.date} · Phiên ${state.session} (${timeStr} ${DASHBOARD_DATA.meta.timezone})`;
+      document.getElementById("overviewSub").textContent = `${s.sessionName} — Theo dõi XAU/USD, XAG/USD, tỷ lệ Vàng/Bạc và 5 thương hiệu nội địa.`;
+      document.getElementById("evalSessionNote").textContent = `Nhận định tổng hợp theo khung ${state.session} ${DASHBOARD_DATA.meta.timezone} (${s.sessionName})`;
+      document.getElementById("fxMeta").textContent = `USD/VND: ${fmtVN(DASHBOARD_DATA.meta.usdVnd)} đ`;
+    }
+
+    function renderKPIs() {
+      const s = getSessionData();
+      const xau = s.spot.xau;
+      const xag = s.spot.xag;
+      const ratio = xau.price / xag.price;
+      const sjc = s.domestic.find(r => r.id === "sjc");
+      const ring = s.domestic.find(r => r.id === "ring");
+      const sjcSpread = sjc.sell - sjc.buy;
+      const ringSpread = ring.sell - ring.buy;
+      const goldSpark = DASHBOARD_DATA.history.day.gold.slice(0, s.dayIndex + 1);
+      const silverSpark = DASHBOARD_DATA.history.day.silver.slice(0, s.dayIndex + 1);
+      const sjcSpark = goldSpark.map(v => v + 12);
+      const ringSpark = goldSpark.map((v, i) => v + i * 0.8);
+      const upColor = getComputedStyle(document.documentElement).getPropertyValue("--up-bright").trim() || "#10B981";
+      const goldColor = getComputedStyle(document.documentElement).getPropertyValue("--gold-line").trim() || "#C27803";
+      const silverColor = getComputedStyle(document.documentElement).getPropertyValue("--silver-line").trim() || "#52637A";
+
+      document.getElementById("kpiXau").innerHTML = `
+        <div class="kpi-top">
+          <div><span class="kpi-label">Vàng thế giới</span><span class="kpi-code">XAU / USD</span></div>
+          <span class="kpi-tag tag-gold">SPOT</span>
+        </div>
+        <div class="kpi-main">
+          <div class="kpi-value tabular">$${fmtUSD(xau.price)}<span class="unit">/oz</span></div>
+          <div class="kpi-dual tabular"><span>Biên độ: $${fmtUSD(xau.low, 0)}–$${fmtUSD(xau.high, 0)}</span></div>
+        </div>
+        <div class="kpi-foot">
+          <span class="delta-pill tabular ${deltaClass(xau.changePct)}">${arrowChar(xau.changePct)} ${fmtSignedPct(xau.changePct)}</span>
+          ${sparklineSVG(goldSpark, goldColor)}
+        </div>`;
+
+      document.getElementById("kpiXag").innerHTML = `
+        <div class="kpi-top">
+          <div><span class="kpi-label">Bạc thế giới</span><span class="kpi-code">XAG / USD</span></div>
+          <span class="kpi-tag tag-silver tabular">Au/Ag ${fmtUSD(ratio, 2)}x</span>
+        </div>
+        <div class="kpi-main">
+          <div class="kpi-value tabular">$${fmtUSD(xag.price)}<span class="unit">/oz</span></div>
+          <div class="kpi-dual tabular"><span>Gold/Silver Ratio</span><strong>${fmtUSD(ratio, 2)}x</strong></div>
+        </div>
+        <div class="kpi-foot">
+          <span class="delta-pill tabular ${deltaClass(xag.changePct)}">${arrowChar(xag.changePct)} ${fmtSignedPct(xag.changePct)}</span>
+          ${sparklineSVG(silverSpark, silverColor)}
+        </div>`;
+
+      document.getElementById("kpiSjc").innerHTML = `
+        <div class="kpi-top">
+          <div><span class="kpi-label">Vàng miếng SJC</span><span class="kpi-code">tr.đ / lượng</span></div>
+          <span class="kpi-tag tag-gold tabular">Lệch ${fmtVN(sjcSpread, 2)}</span>
+        </div>
+        <div class="kpi-main">
+          <div class="kpi-dual tabular"><span>Mua vào</span><strong>${fmtVN(sjc.buy, 2)} tr.đ</strong></div>
+          <div class="kpi-dual tabular"><span>Bán ra</span><strong>${fmtVN(sjc.sell, 2)} tr.đ</strong></div>
+        </div>
+        <div class="kpi-foot">
+          <span class="delta-pill tabular ${deltaClass(sjc.changePct)}">${arrowChar(sjc.changePct)} ${fmtSignedPct(sjc.changePct)}</span>
+          ${sparklineSVG(sjcSpark, upColor)}
+        </div>`;
+
+      document.getElementById("kpiRing").innerHTML = `
+        <div class="kpi-top">
+          <div><span class="kpi-label">Vàng nhẫn 9999</span><span class="kpi-code">tr.đ / lượng</span></div>
+          <span class="kpi-tag tag-gold tabular">Lệch ${fmtVN(ringSpread, 2)}</span>
+        </div>
+        <div class="kpi-main">
+          <div class="kpi-dual tabular"><span>Mua vào</span><strong>${fmtVN(ring.buy, 2)} tr.đ</strong></div>
+          <div class="kpi-dual tabular"><span>Bán ra</span><strong>${fmtVN(ring.sell, 2)} tr.đ</strong></div>
+        </div>
+        <div class="kpi-foot">
+          <span class="delta-pill tabular ${deltaClass(ring.changePct)}">${arrowChar(ring.changePct)} ${fmtSignedPct(ring.changePct)}</span>
+          ${sparklineSVG(ringSpark, goldColor)}
+        </div>`;
+    }
+
+    function getSeriesData() {
+      const s = getSessionData();
+      const raw = DASHBOARD_DATA.history[state.range];
+      let labels = raw.labels.slice();
+      let gold = raw.gold.slice();
+      let silver = raw.silver.slice();
+      if (state.range === "day") {
+        const end = Math.min(labels.length, s.dayIndex + 1);
+        labels = labels.slice(0, end);
+        gold = gold.slice(0, end);
+        silver = silver.slice(0, end);
+        gold[gold.length - 1] = s.spot.xau.price;
+        silver[silver.length - 1] = s.spot.xag.price;
+      } else {
+        gold[gold.length - 1] = s.spot.xau.price;
+        silver[silver.length - 1] = s.spot.xag.price;
+      }
+      return { labels, gold, silver };
+    }
+
+    function smoothPath(points) {
+      if (points.length < 2) return "";
+      let d = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+      for (let i = 1; i < points.length; i++) {
+        const prev = points[i - 1];
+        const curr = points[i];
+        const cx = ((prev.x + curr.x) / 2).toFixed(1);
+        d += ` C ${cx} ${prev.y.toFixed(1)}, ${cx} ${curr.y.toFixed(1)}, ${curr.x.toFixed(1)} ${curr.y.toFixed(1)}`;
+      }
+      return d;
+    }
+
+    let currentChartGeom = null;
+
+    function renderChart() {
+      const wrap = document.getElementById("chartWrap");
+      const svg = document.getElementById("trendSvg");
+      const legend = document.getElementById("chartLegend");
+      const sub = document.getElementById("chartSubtitle");
+      const statsEl = document.getElementById("chartStats");
+      const { labels, gold, silver } = getSeriesData();
+      const css = getComputedStyle(document.documentElement);
+      const goldCol = css.getPropertyValue("--gold-line").trim() || "#C27803";
+      const silverCol = css.getPropertyValue("--silver-line").trim() || "#52637A";
+      const gridCol = css.getPropertyValue("--grid-line").trim() || "#E8EDF4";
+      const textCol = css.getPropertyValue("--text-3").trim() || "#64748B";
+
+      const rangeLabel = state.range === "day" ? `trong ngày (${DASHBOARD_DATA.meta.date})` : state.range === "week" ? "7 ngày gần nhất" : "30 ngày gần nhất";
+      if (state.metal === "gold") {
+        sub.textContent = `Diễn biến XAU/USD (USD/oz) ${rangeLabel}`;
+        legend.innerHTML = `<span class="legend-item"><span class="legend-dot" style="background:${goldCol}"></span>Vàng thế giới (XAU/USD)</span>`;
+      } else if (state.metal === "silver") {
+        sub.textContent = `Diễn biến XAG/USD (USD/oz) ${rangeLabel}`;
+        legend.innerHTML = `<span class="legend-item"><span class="legend-dot" style="background:${silverCol}"></span>Bạc thế giới (XAG/USD)</span>`;
+      } else {
+        sub.textContent = `So sánh hiệu suất (% thay đổi từ đầu kỳ) ${rangeLabel}`;
+        legend.innerHTML = `<span class="legend-item"><span class="legend-dot" style="background:${goldCol}"></span>Vàng (XAU %)</span><span class="legend-item"><span class="legend-dot" style="background:${silverCol}"></span>Bạc (XAG %)</span>`;
+      }
+
+      const W = Math.max(280, Math.round(wrap.clientWidth || 580));
+      const H = Math.max(190, Math.round(wrap.clientHeight || 250));
+      const padL = state.metal === "compare" ? 48 : 56;
+      const padR = 14;
+      const padT = 16;
+      const padB = 28;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const gBase = gold[0] || 1;
+      const sBase = silver[0] || 1;
+      const gPct = gold.map(v => ((v - gBase) / gBase) * 100);
+      const sPct = silver.map(v => ((v - sBase) / sBase) * 100);
+
+      let seriesA, seriesB = null;
+      if (state.metal === "gold") seriesA = gold;
+      else if (state.metal === "silver") seriesA = silver;
+      else { seriesA = gPct; seriesB = sPct; }
+
+      const allVals = seriesB ? seriesA.concat(seriesB) : seriesA;
+      let minV = Math.min(...allVals);
+      let maxV = Math.max(...allVals);
+      const padVal = (maxV - minV) * 0.16 || (state.metal === "silver" ? 0.2 : state.metal === "compare" ? 0.5 : 5);
+      minV -= padVal;
+      maxV += padVal;
+      const span = maxV - minV || 1;
+
+      const xOf = (i) => padL + (i / Math.max(1, labels.length - 1)) * plotW;
+      const yOf = (v) => padT + plotH - ((v - minV) / span) * plotH;
+
+      const ptsA = seriesA.map((v, i) => ({ x: xOf(i), y: yOf(v), v }));
+      const ptsB = seriesB ? seriesB.map((v, i) => ({ x: xOf(i), y: yOf(v), v })) : null;
+
+      const ticks = 4;
+      let gridSvg = "";
+      for (let t = 0; t <= ticks; t++) {
+        const val = minV + (span * t) / ticks;
+        const y = yOf(val);
+        const lbl = state.metal === "compare" ? (val > 0 ? "+" : "") + fmtUSD(val, 1) + "%" : "$" + fmtUSD(val, state.metal === "silver" ? 2 : 0);
+        gridSvg += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="${gridCol}" stroke-width="1"/>`;
+        gridSvg += `<text x="${padL - 8}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" font-size="10.5" fill="${textCol}" class="tabular">${lbl}</text>`;
+      }
+
+      if (state.metal === "compare" && minV < 0 && maxV > 0) {
+        const y0 = yOf(0);
+        gridSvg += `<line x1="${padL}" y1="${y0.toFixed(1)}" x2="${W - padR}" y2="${y0.toFixed(1)}" stroke="${textCol}" stroke-opacity="0.4" stroke-dasharray="4 4" stroke-width="1"/>`;
+      }
+
+      const maxXLabels = W < 420 ? 4 : 6;
+      const step = Math.max(1, Math.ceil((labels.length - 1) / (maxXLabels - 1)));
+      let xLblSvg = "";
+      for (let i = 0; i < labels.length; i++) {
+        if (i === 0 || i === labels.length - 1 || i % step === 0) {
+          if (i !== labels.length - 1 && labels.length - 1 - i < step * 0.55) continue;
+          const x = xOf(i);
+          const anchor = i === 0 ? "start" : i === labels.length - 1 ? "end" : "middle";
+          xLblSvg += `<text x="${x.toFixed(1)}" y="${H - 8}" text-anchor="${anchor}" font-size="10.5" fill="${textCol}" class="tabular">${labels[i]}</text>`;
+        }
+      }
+
+      const colA = state.metal === "silver" ? silverCol : goldCol;
+      const dA = smoothPath(ptsA);
+      let bodySvg = `<defs><linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${colA}" stop-opacity="0.24"/><stop offset="100%" stop-color="${colA}" stop-opacity="0.01"/></linearGradient></defs>`;
+      bodySvg += gridSvg + xLblSvg;
+      if (!ptsB) {
+        const areaD = `${dA} L ${ptsA[ptsA.length - 1].x.toFixed(1)} ${(padT + plotH).toFixed(1)} L ${ptsA[0].x.toFixed(1)} ${(padT + plotH).toFixed(1)} Z`;
+        bodySvg += `<path d="${areaD}" fill="url(#areaGrad)"/>`;
+      }
+      bodySvg += `<path d="${dA}" fill="none" stroke="${colA}" stroke-width="2.4" stroke-linecap="round"/>`;
+      if (ptsB) {
+        const dB = smoothPath(ptsB);
+        bodySvg += `<path d="${dB}" fill="none" stroke="${silverCol}" stroke-width="2.2" stroke-dasharray="5 3" stroke-linecap="round"/>`;
+      }
+      const lastA = ptsA[ptsA.length - 1];
+      bodySvg += `<circle cx="${lastA.x.toFixed(1)}" cy="${lastA.y.toFixed(1)}" r="3.5" fill="${colA}"/>`;
+      if (ptsB) {
+        const lastB = ptsB[ptsB.length - 1];
+        bodySvg += `<circle cx="${lastB.x.toFixed(1)}" cy="${lastB.y.toFixed(1)}" r="3.5" fill="${silverCol}"/>`;
+      }
+      bodySvg += `<line id="crosshair" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="${textCol}" stroke-opacity="0.55" stroke-dasharray="3 3" stroke-width="1" style="display:none"/>`;
+      bodySvg += `<circle id="hoverDotA" r="5" fill="${colA}" stroke="var(--surface)" stroke-width="2" style="display:none"/>`;
+      bodySvg += `<circle id="hoverDotB" r="5" fill="${silverCol}" stroke="var(--surface)" stroke-width="2" style="display:none"/>`;
+
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      svg.innerHTML = bodySvg;
+      currentChartGeom = { W, H, padL, padR, padT, plotW, labels, gold, silver, gPct, sPct, ptsA, ptsB, goldCol, silverCol };
+
+      if (state.metal === "compare") {
+        const gChg = gPct[gPct.length - 1];
+        const sChg = sPct[sPct.length - 1];
+        const spread = sChg - gChg;
+        const ratio = gold[gold.length - 1] / silver[silver.length - 1];
+        statsEl.innerHTML = `
+          <div class="stat-box"><div class="stat-label">Vàng thay đổi</div><div class="stat-val tabular" style="color:${gChg >= 0 ? "var(--up)" : "var(--down)"}">${fmtSignedPct(gChg)}</div></div>
+          <div class="stat-box"><div class="stat-label">Bạc thay đổi</div><div class="stat-val tabular" style="color:${sChg >= 0 ? "var(--up)" : "var(--down)"}">${fmtSignedPct(sChg)}</div></div>
+          <div class="stat-box"><div class="stat-label">Chênh hiệu suất (Ag–Au)</div><div class="stat-val tabular">${fmtSignedPct(spread)}</div></div>
+          <div class="stat-box"><div class="stat-label">Gold/Silver hiện tại</div><div class="stat-val tabular">${fmtUSD(ratio, 2)}x</div></div>`;
+      } else {
+        const arr = state.metal === "gold" ? gold : silver;
+        const dec = state.metal === "silver" ? 2 : 1;
+        const open = arr[0];
+        const close = arr[arr.length - 1];
+        const hi = Math.max(...arr);
+        const lo = Math.min(...arr);
+        const pct = ((close - open) / open) * 100;
+        statsEl.innerHTML = `
+          <div class="stat-box"><div class="stat-label">Mở đầu kỳ</div><div class="stat-val tabular">$${fmtUSD(open, dec)}</div></div>
+          <div class="stat-box"><div class="stat-label">Cao nhất</div><div class="stat-val tabular">$${fmtUSD(hi, dec)}</div></div>
+          <div class="stat-box"><div class="stat-label">Thấp nhất</div><div class="stat-val tabular">$${fmtUSD(lo, dec)}</div></div>
+          <div class="stat-box"><div class="stat-label">Biên độ kỳ</div><div class="stat-val tabular" style="color:${pct >= 0 ? "var(--up)" : "var(--down)"}">${fmtSignedPct(pct)}</div></div>`;
+      }
+    }
+
+    function updateChartTooltip(clientX) {
+      if (!currentChartGeom) return;
+      const wrap = document.getElementById("chartWrap");
+      const rect = wrap.getBoundingClientRect();
+      const g = currentChartGeom;
+      const relX = clientX - rect.left;
+      const frac = Math.max(0, Math.min(1, (relX - g.padL) / g.plotW));
+      const idx = Math.round(frac * (g.labels.length - 1));
+      const pA = g.ptsA[idx];
+      const ch = document.getElementById("crosshair");
+      const dotA = document.getElementById("hoverDotA");
+      const dotB = document.getElementById("hoverDotB");
+      const tt = document.getElementById("chartTooltip");
+      if (!ch || !dotA || !tt) return;
+
+      ch.setAttribute("x1", pA.x.toFixed(1));
+      ch.setAttribute("x2", pA.x.toFixed(1));
+      ch.style.display = "block";
+      dotA.setAttribute("cx", pA.x.toFixed(1));
+      dotA.setAttribute("cy", pA.y.toFixed(1));
+      dotA.style.display = "block";
+
+      let html = `<div class="tt-date tabular">${g.labels[idx]} · ${state.range === "day" ? DASHBOARD_DATA.meta.date : "Phiên " + state.session}</div>`;
+      if (state.metal === "compare" && g.ptsB) {
+        const pB = g.ptsB[idx];
+        dotB.setAttribute("cx", pB.x.toFixed(1));
+        dotB.setAttribute("cy", pB.y.toFixed(1));
+        dotB.style.display = "block";
+        html += `<div class="tt-row"><span class="tt-name"><span class="legend-dot" style="background:${g.goldCol}"></span>Vàng</span><span class="tt-val">${fmtSignedPct(g.gPct[idx])} ($${fmtUSD(g.gold[idx], 1)})</span></div>`;
+        html += `<div class="tt-row"><span class="tt-name"><span class="legend-dot" style="background:${g.silverCol}"></span>Bạc</span><span class="tt-val">${fmtSignedPct(g.sPct[idx])} ($${fmtUSD(g.silver[idx], 2)})</span></div>`;
+      } else if (state.metal === "gold") {
+        dotB.style.display = "none";
+        html += `<div class="tt-row"><span class="tt-name"><span class="legend-dot" style="background:${g.goldCol}"></span>XAU/USD</span><span class="tt-val">$${fmtUSD(g.gold[idx], 2)}</span></div>`;
+        html += `<div class="tt-row"><span class="tt-name">So đầu kỳ</span><span class="tt-val" style="color:${g.gPct[idx] >= 0 ? "var(--up)" : "var(--down)"}">${fmtSignedPct(g.gPct[idx])}</span></div>`;
+      } else {
+        dotB.style.display = "none";
+        html += `<div class="tt-row"><span class="tt-name"><span class="legend-dot" style="background:${g.silverCol}"></span>XAG/USD</span><span class="tt-val">$${fmtUSD(g.silver[idx], 2)}</span></div>`;
+        html += `<div class="tt-row"><span class="tt-name">So đầu kỳ</span><span class="tt-val" style="color:${g.sPct[idx] >= 0 ? "var(--up)" : "var(--down)"}">${fmtSignedPct(g.sPct[idx])}</span></div>`;
+      }
+
+      tt.innerHTML = html;
+      tt.classList.add("visible");
+      const ttW = tt.offsetWidth || 168;
+      let left = pA.x + 12;
+      if (left + ttW > g.W - 4) left = pA.x - ttW - 12;
+      if (left < 4) left = 4;
+      tt.style.left = left + "px";
+    }
+
+    function hideChartTooltip() {
+      const tt = document.getElementById("chartTooltip");
+      const ch = document.getElementById("crosshair");
+      const dotA = document.getElementById("hoverDotA");
+      const dotB = document.getElementById("hoverDotB");
+      if (tt) tt.classList.remove("visible");
+      if (ch) ch.style.display = "none";
+      if (dotA) dotA.style.display = "none";
+      if (dotB) dotB.style.display = "none";
+    }
+
+    function renderTable() {
+      const s = getSessionData();
+      const q = state.search.trim().toLowerCase();
+      let rows = s.domestic.filter(r => {
+        const matchCat = state.category === "all" || r.category === state.category;
+        const matchQ = !q || r.name.toLowerCase().includes(q) || r.purity.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (state.sortKey) {
+        const dir = state.sortDir === "asc" ? 1 : -1;
+        rows = rows.slice().sort((a, b) => {
+          if (state.sortKey === "name") return a.name.localeCompare(b.name, "vi") * dir;
+          if (state.sortKey === "changePct") return (a.changePct - b.changePct) * dir;
+          const av = state.sortKey === "spread" ? (a.sell - a.buy) * a.normFactor : a[state.sortKey] * a.normFactor;
+          const bv = state.sortKey === "spread" ? (b.sell - b.buy) * b.normFactor : b[state.sortKey] * b.normFactor;
+          return (av - bv) * dir;
+        });
+      }
+
+      document.getElementById("rowCountBadge").textContent = `${rows.length}/${s.domestic.length} dòng`;
+      document.querySelectorAll(".price-table th").forEach(th => {
+        th.classList.toggle("sorted", th.dataset.sort === state.sortKey);
+        const ind = th.querySelector(".sort-ind");
+        if (ind) ind.textContent = th.dataset.sort === state.sortKey ? (state.sortDir === "asc" ? "▲" : "▼") : "▲▼";
+      });
+
+      const tbody = document.getElementById("domesticTbody");
+      if (!rows.length) {
+        tbody.innerHTML = `<tr class="empty-row"><td colspan="5">Không tìm thấy thương hiệu phù hợp với "${q.replace(/</g, "&lt;")}".</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(r => {
+        const spread = r.sell - r.buy;
+        const isGold = r.category === "gold";
+        const dec = isGold ? 2 : 0;
+        const buyTxt = isGold ? fmtVN(r.buy, dec) : fmtVN(r.buy, 0);
+        const sellTxt = isGold ? fmtVN(r.sell, dec) : fmtVN(r.sell, 0);
+        const sprTxt = isGold ? fmtVN(spread, dec) : fmtVN(spread, 0);
+        const unitLbl = isGold ? "tr.đ" : "đ";
+        return `
+          <tr>
+            <td>
+              <div class="brand-cell">
+                <span class="metal-badge ${isGold ? "metal-au" : "metal-ag"}">${isGold ? "Au" : "Ag"}</span>
+                <div><span class="row-name">${r.name}</span><span class="row-sub">${r.purity}</span></div>
+              </div>
+            </td>
+            <td class="tabular"><span class="price-num">${buyTxt}</span><span class="price-unit">${unitLbl}/lượng</span></td>
+            <td class="tabular"><span class="price-num">${sellTxt}</span><span class="price-unit">${unitLbl}/lượng</span></td>
+            <td class="tabular"><span class="price-num">${sprTxt}</span><span class="price-unit">${unitLbl}</span></td>
+            <td class="tabular"><span class="delta-pill ${deltaClass(r.changePct)}">${arrowChar(r.changePct)} ${fmtSignedPct(r.changePct)}</span></td>
+          </tr>`;
+      }).join("");
+    }
+
+    function factorIconSVG(key) {
+      if (key === "macro") return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 17v-5"/><path d="M15 17v-5"/></svg>`;
+      if (key === "geo") return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M12 3a15 15 0 0 1 0 18"/><path d="M12 3a15 15 0 0 0 0 18"/></svg>`;
+      return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="M5 20V10l5 3V10l5 3V6l4 2v12"/></svg>`;
+    }
+
+    function renderEvaluation() {
+      const s = getSessionData();
+      document.getElementById("summaryList").innerHTML = s.summary.map((txt, i) => `
+        <li class="summary-item"><span class="summary-num tabular">${i + 1}</span><span>${txt}</span></li>
+      `).join("");
+
+      document.getElementById("outlookGrid").innerHTML = s.outlook.map(o => {
+        const sigCls = o.signal === "bull" ? "sig-bull" : o.signal === "bear" ? "sig-bear" : "sig-neutral";
+        const sigIcon = o.signal === "bull" ? "▲" : o.signal === "bear" ? "▼" : "●";
+        const pos = Math.max(4, Math.min(96, ((o.current - o.support) / (o.resistance - o.support)) * 100));
+        return `
+          <div class="outlook-card">
+            <div class="outlook-head">
+              <div><div class="outlook-title">${o.horizon}</div><div class="outlook-horizon">${o.period}</div></div>
+              <span class="signal-badge ${sigCls}">${sigIcon} ${o.signalLabel}</span>
+            </div>
+            <p class="outlook-desc">${o.desc}</p>
+            <div class="level-bar-wrap">
+              <div class="level-labels tabular">
+                <span class="lvl-sup">Hỗ trợ $${fmtUSD(o.support, 0)}</span>
+                <span class="lvl-cur">Hiện tại $${fmtUSD(o.current, 1)}</span>
+                <span class="lvl-res">Kháng cự $${fmtUSD(o.resistance, 0)}</span>
+              </div>
+              <div class="level-track"><span class="level-marker" style="left:${pos.toFixed(1)}%"></span></div>
+              <div class="level-extra tabular"><span>${o.extra}</span></div>
+            </div>
+          </div>`;
+      }).join("");
+
+      document.getElementById("factorList").innerHTML = s.factors.map(f => {
+        const badgeCls = f.tone === "bull" ? "sig-bull" : f.tone === "bear" ? "sig-bear" : "sig-neutral";
+        const chips = f.sources.map(src => `
+          <a class="source-chip" href="${src.url}" target="_blank" rel="noopener noreferrer">
+            <span>${src.label}</span>
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>`).join("");
+        return `
+          <div class="factor-card">
+            <div class="factor-head">
+              <div class="factor-title-wrap">
+                <span class="factor-icon">${factorIconSVG(f.key)}</span>
+                <span class="factor-title">${f.title}</span>
+              </div>
+              <span class="factor-impact ${badgeCls}">${f.impact}</span>
+            </div>
+            <p class="factor-desc">${f.desc}</p>
+            <div class="source-chips">${chips}</div>
+          </div>`;
+      }).join("");
+    }
+
+    function renderAll(customTime) {
+      renderHeader(customTime);
+      renderKPIs();
+      renderChart();
+      renderTable();
+      renderEvaluation();
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.documentElement.setAttribute("data-theme", theme);
+      document.querySelectorAll(".icon-moon").forEach(el => el.style.display = theme === "dark" ? "none" : "block");
+      document.querySelectorAll(".icon-sun").forEach(el => el.style.display = theme === "dark" ? "block" : "none");
+      try { localStorage.setItem("vb_theme", theme); } catch (e) {}
+      renderKPIs();
+      renderChart();
+    }
+
+    function bindEvents() {
+      document.querySelectorAll(".session-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.session = btn.dataset.session;
+          hideChartTooltip();
+          renderAll();
+          showToast(`Đã chuyển sang khung ${state.session} ${DASHBOARD_DATA.meta.timezone}`);
+        });
+      });
+
+      document.querySelectorAll("[data-action=refresh]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-action=refresh]").forEach(b => b.classList.add("spinning"));
+          setTimeout(() => document.querySelectorAll("[data-action=refresh]").forEach(b => b.classList.remove("spinning")), 650);
+          const now = new Date();
+          const vnTime = new Intl.DateTimeFormat("vi-VN", { timeZone: "Asia/Ho_Chi_Minh", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(now);
+          renderAll(vnTime);
+          showToast(`Đã làm mới phiên ${state.session} lúc ${vnTime}`);
+        });
+      });
+
+      document.querySelectorAll("[data-action=theme]").forEach(btn => {
+        btn.addEventListener("click", () => applyTheme(state.theme === "light" ? "dark" : "light"));
+      });
+
+      document.querySelectorAll("[data-metal]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.metal = btn.dataset.metal;
+          document.querySelectorAll("[data-metal]").forEach(b => b.classList.toggle("active", b === btn));
+          hideChartTooltip();
+          renderChart();
+        });
+      });
+
+      document.querySelectorAll("[data-range]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.range = btn.dataset.range;
+          document.querySelectorAll("[data-range]").forEach(b => b.classList.toggle("active", b === btn));
+          hideChartTooltip();
+          renderChart();
+        });
+      });
+
+      const wrap = document.getElementById("chartWrap");
+      wrap.addEventListener("mousemove", (e) => updateChartTooltip(e.clientX));
+      wrap.addEventListener("mouseleave", hideChartTooltip);
+      wrap.addEventListener("touchstart", (e) => { if (e.touches[0]) updateChartTooltip(e.touches[0].clientX); }, { passive: true });
+      wrap.addEventListener("touchmove", (e) => { if (e.touches[0]) updateChartTooltip(e.touches[0].clientX); }, { passive: true });
+
+      const searchInput = document.getElementById("tableSearch");
+      const searchClear = document.getElementById("searchClear");
+      searchInput.addEventListener("input", () => {
+        state.search = searchInput.value;
+        searchClear.classList.toggle("visible", state.search.length > 0);
+        renderTable();
+      });
+      searchClear.addEventListener("click", () => {
+        state.search = "";
+        searchInput.value = "";
+        searchClear.classList.remove("visible");
+        renderTable();
+        searchInput.focus();
+      });
+
+      document.querySelectorAll(".chip-btn").forEach(chip => {
+        chip.addEventListener("click", () => {
+          state.category = chip.dataset.cat;
+          document.querySelectorAll(".chip-btn").forEach(c => c.classList.toggle("active", c === chip));
+          renderTable();
+        });
+      });
+
+      document.querySelectorAll(".price-table th").forEach(th => {
+        th.addEventListener("click", () => {
+          const key = th.dataset.sort;
+          if (state.sortKey === key) {
+            state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
+          } else {
+            state.sortKey = key;
+            state.sortDir = key === "name" ? "asc" : "desc";
+          }
+          renderTable();
+        });
+      });
+
+      const modal = document.getElementById("jsonModal");
+      const openModal = () => {
+        document.getElementById("jsonPreview").textContent = JSON.stringify(DASHBOARD_DATA, null, 2);
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+      };
+      const closeModal = () => {
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+      };
+      document.getElementById("openJsonBtn").addEventListener("click", openModal);
+      document.getElementById("closeJsonBtn").addEventListener("click", closeModal);
+      document.getElementById("closeJsonBtn2").addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+      document.getElementById("copyJsonBtn").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(JSON.stringify(DASHBOARD_DATA, null, 2));
+          showToast("Đã sao chép JSON DASHBOARD_DATA");
+        } catch (e) {
+          showToast("Trình duyệt không cho phép sao chép tự động");
+        }
+      });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+
+      if (typeof ResizeObserver !== "undefined") {
+        const ro = new ResizeObserver(() => renderChart());
+        ro.observe(wrap);
+      } else {
+        window.addEventListener("resize", () => renderChart());
+      }
+    }
+
+    (function init() {
+      let savedTheme = "light";
+      try { savedTheme = localStorage.getItem("vb_theme") || "light"; } catch (e) {}
+      state.theme = savedTheme;
+      document.documentElement.setAttribute("data-theme", savedTheme);
+      document.querySelectorAll(".icon-moon").forEach(el => el.style.display = savedTheme === "dark" ? "none" : "block");
+      document.querySelectorAll(".icon-sun").forEach(el => el.style.display = savedTheme === "dark" ? "block" : "none");
+      bindEvents();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
